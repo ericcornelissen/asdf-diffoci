@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT-0
 
 ALL_SCRIPTS:=./bin/* ./lib/*
-SHELLCHECK_OPTS:='--enable=avoid-nullary-conditions --enable=deprecate-which --enable=quote-safe-variables --enable=require-variable-braces --enable=useless-use-of-cat'
+SHELLCHECK_OPTS:='--enable=add-default-case --enable=avoid-negated-conditions --enable=avoid-nullary-conditions --enable=check-extra-masked-returns --enable=deprecate-which --enable=quote-safe-variables --enable=require-double-brackets --enable=require-double-equals --enable=require-variable-braces --enable=useless-use-of-cat'
 
 .PHONY: default
 default: help
