@@ -17,7 +17,7 @@ fail() {
 
 curl_opts=(-fsSL)
 
-if [[ -n "${GITHUB_API_TOKEN:-}" ]]; then
+if [[ -n ${GITHUB_API_TOKEN:-} ]]; then
 	curl_opts=("${curl_opts[@]}" -H "Authorization: token ${GITHUB_API_TOKEN}")
 fi
 
@@ -93,7 +93,7 @@ install_version() {
 	version="$2"
 	install_path="${3%/bin}/bin"
 
-	if [[ "${install_type}" != 'version' ]]; then
+	if [[ ${install_type} != 'version' ]]; then
 		fail "supports release installs only"
 	fi
 
