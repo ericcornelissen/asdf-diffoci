@@ -15,22 +15,22 @@ jobs:
       security-events: write # To upload CodeQL results
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/init@v4.38.2
       with:
         config-file: ./.github/codeql.yml
         languages: actions
     - name: Perform CodeQL analysis
-      uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/analyze@v4.38.2
   dev-env:
     name: Dev env
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Build development image
@@ -40,11 +40,11 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Install tooling
-      uses: asdf-vm/actions/install@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
+      uses: asdf-vm/actions/install@v4.0.1
     - name: Check formatting
       run: make format-check
   lint:
@@ -52,11 +52,11 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Install tooling
-      uses: asdf-vm/actions/install@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
+      uses: asdf-vm/actions/install@v4.0.1
     - name: Lint CI workflows
       if: ${{ failure() || success() }}
       run: make lint-ci
@@ -75,13 +75,13 @@ jobs:
       image: semgrep/semgrep:1.177.0
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Perform Semgrep analysis
       run: semgrep --sarif --output semgrep.sarif
     - name: Upload Semgrep report to GitHub
-      uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/upload-sarif@v4.38.2
       if: ${{ failure() || success() }}
       with:
         sarif_file: semgrep.sarif
@@ -90,7 +90,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
     - name: Checkout repository
-      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      uses: actions/checkout@v7.0.0
       with:
         persist-credentials: false
     - name: Test download
@@ -116,7 +116,7 @@ jobs:
           os: ubuntu-26.04
     steps:
     - name: asdf plugin test
-      uses: asdf-vm/actions/plugin-test@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
+      uses: asdf-vm/actions/plugin-test@v4.0.1
       with:
         command: diffoci --help
         version: 0.1.6
