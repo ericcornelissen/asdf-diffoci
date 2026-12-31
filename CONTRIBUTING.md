@@ -39,8 +39,8 @@ To be able to contribute you need the following tooling:
 This project does not accept AI contributions. Such submissions will be closed
 directly. If there was a misjudgement, leave a comment on the closed item
 
-If you find yourself wonder if what you're submitting is an AI contribution, it
-probably is.
+If you find yourself wondering if what you're submitting is an AI contribution,
+it probably is.
 
 [actionlint]: https://github.com/rhysd/actionlint
 [asdf]: https://asdf-vm.com/
