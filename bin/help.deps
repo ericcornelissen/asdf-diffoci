@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+printf '%s\n' bash curl git awk chmod cp cut dirname grep mkdir printf rm sed \
+	sort tail test tr uname xargs

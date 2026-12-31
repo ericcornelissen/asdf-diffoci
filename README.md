@@ -16,6 +16,7 @@ asdf plugin add diffoci https://github.com/ericcornelissen/asdf-diffoci
 ## Usage
 
 ```sh
+asdf help diffoci
 asdf install diffoci 0.1.6
 ```
 
@@ -26,8 +27,8 @@ To be able to use this plugin you need at least the following:
 - `bash`
 - `curl`
 - `git`
-- Unix utilities: `awk`, `chmod`, `cp`, `cut`, `grep`, `mkdir`, `printf`, `rm`,
-  `sed`, `test`, `uname`, and `xargs`
+- Unix utilities: `awk`, `chmod`, `cp`, `cut`, `dirname`, `grep`, `mkdir`, `printf`,
+  `rm`, `sed`, `sort`, `tail`, `test`, `tr`, `uname`, and `xargs`
 
 ## License
 

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+printf '%s\n' \
+	'asdf-diffoci installs prebuilt releases of diffoci, a tool for comparing' \
+	'Docker and OCI container images to check whether builds are reproducible.'

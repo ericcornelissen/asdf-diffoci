@@ -69,7 +69,8 @@ else
 	@git push origin "v$v"
 endif
 
-.PHONY: test-download test-install test-installation test-latest-stable test-list-all
+.PHONY: test-download test-help test-install test-installation
+.PHONY: test-latest-stable test-list-all
 test-download: ## Test the download script
 ifeq "$(version)" ""
 	@echo 'usage: "make test-download version=0.1.6"'
@@ -82,6 +83,12 @@ else
 		./bin/download \
 	)
 endif
+
+test-help: ## Test the help scripts
+	@./bin/help.overview
+	@./bin/help.deps
+	@./bin/help.config
+	@./bin/help.links
 
 test-install: ## Test the install script
 ifeq "$(version)" ""
