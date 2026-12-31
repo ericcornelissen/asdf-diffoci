@@ -18,7 +18,7 @@ fi
 # curl of REPO/releases/latest is expected to be a 302 to another URL
 # when no releases redirect_url="REPO/releases"
 # when there are releases redirect_url="REPO/releases/tag/v<VERSION>"
-redirect_url=$(curl "${curl_opts[@]}" "${GH_REPO}/releases/latest" | sed -n -e "s|^location: *||p" | sed -n -e "s|\r||p")
+redirect_url=$(curl "${curl_opts[@]}" "${GH_REPO}/releases/latest" | sed -n -e 's|^location: *||p' | sed -n -e 's|\r||p')
 version=
 if [[ ${redirect_url} == "${GH_REPO}/releases" ]]; then
 	version="$(list_all_versions | sort_versions | tail -n1 | xargs echo)"
