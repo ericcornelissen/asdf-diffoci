@@ -3,6 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/bump.yml':
+        - 'ericcornelissen/tool-versions-update-action@v2.2.4'
     '.github/workflows/check.yml':
         - 'actions/checkout@v7.0.0'
         - 'asdf-vm/actions@v4.0.1'
@@ -10,8 +12,6 @@ workflows:
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.0'
         - 'ncipollo/release-action@v1.21.0'
-    '.github/workflows/tooling.yml':
-        - 'ericcornelissen/tool-versions-update-action@v2.2.4'
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
         ref: 'v7.0.1'
