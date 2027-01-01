@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 
 set -euo pipefail
 
@@ -24,22 +25,22 @@ fi
 _arch() {
 	case "$(uname -m | tr '[:upper:]' '[:lower:]')" in
 	x86_64)
-		echo "amd64"
+		echo 'amd64'
 		;;
 	arm64 | aarch64)
-		echo "arm64"
+		echo 'arm64'
 		;;
 	armv7l)
-		echo "arm-v7"
+		echo 'arm-v7'
 		;;
 	ppc64le)
-		echo "ppc64le"
+		echo 'ppc64le'
 		;;
 	riscv64)
-		echo "riscv64"
+		echo 'riscv64'
 		;;
 	s390x)
-		echo "s390x"
+		echo 's390x'
 		;;
 	*)
 		exit 1
@@ -94,7 +95,7 @@ install_version() {
 	install_path="${3%/bin}/bin"
 
 	if [[ ${install_type} != 'version' ]]; then
-		fail "supports release installs only"
+		fail 'supports release installs only'
 	fi
 
 	(
